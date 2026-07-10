@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SmartEnglish">
+    <meta name="description" content="Smart English AI - Your intelligent IELTS preparation companion with speaking, vocabulary, listening, reading and writing practice">
+    <title>Smart English AI - IELTS Learning Platform</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512x512.png">
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+    <meta name="msapplication-TileColor" content="#4F46E5">
+    <link rel="stylesheet" href="style-v2.css">
+<style>
+/* === SVG Icon System === */
+.icon { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-sm { width: 18px; height: 18px; }
+.icon-lg { width: 28px; height: 28px; }
+.icon-xl { width: 36px; height: 36px; }
+.icon-filled { fill: currentColor; stroke: none; }
+
+/* === Pronunciation mode selector === */
+.pron-mode-selector .pron-mode-btn {
+    font-size: 0.78rem;
+}
+</style>
+</head>
+<body class="light-mode">
+    <!-- ===== LOGIN SCREEN ===== -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-cat">
+                <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="60" cy="68" rx="28" ry="26" fill="#F5A623"/>
+                    <ellipse cx="60" cy="73" rx="20" ry="19" fill="#FCD9A0"/>
+                    <polygon points="38,48 30,18 52,42" fill="#F5A623"/>
+                    <polygon points="38,48 32,22 50,42" fill="#FF8CA1"/>
+                    <polygon points="82,48 90,18 68,42" fill="#F5A623"/>
+                    <polygon points="82,48 88,22 70,42" fill="#FF8CA1"/>
+                    <circle cx="49" cy="58" r="4" fill="#333"/>
+                    <circle cx="71" cy="58" r="4" fill="#333"/>
+                    <circle cx="50.5" cy="56.5" r="1.2" fill="white"/>
+                    <circle cx="72.5" cy="56.5" r="1.2" fill="white"/>
+                    <ellipse cx="60" cy="65" rx="3" ry="2.2" fill="#FF8CA1"/>
+                    <path d="M56 67 Q60 70 64 67" stroke="#333" stroke-width="1" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="40" cy="65" rx="5" ry="4" fill="#FFD4DD" opacity="0.5"/>
+                    <ellipse cx="80" cy="65" rx="5" ry="4" fill="#FFD4DD" opacity="0.5"/>
+                    <rect x="52" y="16" width="16" height="10" rx="2" fill="#5B5CEB"/>
+                    <rect x="48" y="14" width="24" height="4" rx="2" fill="#5B5CEB"/>
+                </svg>
+            </div>
+            <h1 class="login-title">Smart English AI</h1>
+            <p class="login-subtitle">Your IELTS Preparation Companion</p>
+
+            <!-- Login Form -->
+            <div id="login-form" class="login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" placeholder="Enter username" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password" autocomplete="current-password">
+                </div>
+                <button class="btn btn-primary btn-large" id="btn-login">Login</button>
+                <p class="login-switch">Don't have an account? <a href="#" id="show-register">Register</a></p>
+                <p class="login-error" id="login-error"></p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" class="login-form" style="display:none;">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" placeholder="Choose a username" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="Choose a password" autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="reg-password2" placeholder="Confirm password" autocomplete="new-password">
+                </div>
+                <button class="btn btn-primary btn-large" id="btn-register">Register</button>
+                <p class="login-switch">Already have an account? <a href="#" id="show-login">Login</a></p>
+                <p class="login-error" id="register-error"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN APP (hidden until login) ===== -->
+    <div id="main-app" style="display:none;">
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo" onclick="App.switchTab('dashboard')">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="20" cy="22" r="14" fill="#F5A623"/>
+                        <ellipse cx="20" cy="25" rx="10" ry="9" fill="#FCD9A0"/>
+                        <polygon points="10,14 7,2 16,12" fill="#F5A623"/>
+                        <polygon points="10,14 8,4 15,12" fill="#FF8CA1"/>
+                        <polygon points="30,14 33,2 24,12" fill="#F5A623"/>
+                        <polygon points="30,14 32,4 25,12" fill="#FF8CA1"/>
+                        <circle cx="15" cy="20" r="2.5" fill="#333"/>
+                        <circle cx="25" cy="20" r="2.5" fill="#333"/>
+                        <circle cx="16" cy="19" r="0.8" fill="white"/>
+                        <circle cx="26" cy="19" r="0.8" fill="white"/>
+                        <ellipse cx="20" cy="23.5" rx="1.8" ry="1.3" fill="#FF8CA1"/>
+                        <path d="M18.5 24.5 Q20 26 21.5 24.5" stroke="#333" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+                        <line x1="8" y1="22" x2="3" y2="20" stroke="#A8A29E" stroke-width="0.5" stroke-linecap="round"/>
+                        <line x1="8" y1="24" x2="3" y2="24" stroke="#A8A29E" stroke-width="0.5" stroke-linecap="round"/>
+                        <line x1="32" y1="22" x2="37" y2="20" stroke="#A8A29E" stroke-width="0.5" stroke-linecap="round"/>
+                        <line x1="32" y1="24" x2="37" y2="24" stroke="#A8A29E" stroke-width="0.5" stroke-linecap="round"/>
+                        <ellipse cx="13" cy="25" rx="3" ry="2" fill="#FFD4DD" opacity="0.5"/>
+                        <ellipse cx="27" cy="25" rx="3" ry="2" fill="#FFD4DD" opacity="0.5"/>
+                        <rect x="17" y="7" width="6" height="5" rx="1" fill="#5B5CEB"/>
+                        <rect x="15" y="6" width="10" height="2" rx="1" fill="#5B5CEB"/>
+                    </svg>
+                </span>
+                <h1>Smart English</h1>
+            </div>
+            <!-- Desktop Navigation -->
+            <nav class="header-nav" id="header-nav">
+                <button class="header-nav-item active" data-tab="dashboard" onclick="App.switchTab('dashboard')">Dashboard</button>
+                <button class="header-nav-item" data-tab="speaking" onclick="App.switchTab('speaking')">Speaking</button>
+                <button class="header-nav-item" data-tab="writing" onclick="App.switchTab('writing')">Writing</button>
+                <button class="header-nav-item" data-tab="examiner" onclick="App.switchTab('examiner')">Mock Test</button>
+                <button class="header-nav-item" data-tab="history" onclick="App.switchTab('history')">Progress</button>
+                <button class="header-nav-item" data-tab="settings" onclick="App.switchTab('settings')">Settings</button>
+            </nav>
+            <div class="header-right">
+                <button class="theme-toggle" id="theme-toggle" title="Toggle Dark Mode">
+                    <svg class="icon icon-sm theme-icon-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <svg class="icon icon-sm theme-icon-dark" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-container">
+
+        <!-- ==================== DASHBOARD TAB ==================== -->
+        <section class="tab-content active" id="tab-dashboard">
+            <!-- Level & XP Bar -->
+            <div class="xp-bar-container" id="xp-bar-container">
+                <div class="level-badge" id="level-badge">
+                    <span class="level-number" id="level-number">1</span>
+                    <span class="level-title" id="level-title">New Learner</span>
+                </div>
+                <div class="xp-info">
+                    <div class="xp-bar-track">
+                        <div class="xp-bar-fill" id="xp-bar-fill"></div>
+                    </div>
+                    <div class="xp-text">
+                        <span id="xp-current">0</span> / <span id="xp-next">100</span> XP
+                        <span class="xp-today">+<span id="xp-today-val">0</span> today</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Section -->
+            <div class="dashboard-hero-redesign">
+                <div class="hero-layout">
+                    <div class="hero-content">
+                        <h2 id="hero-greeting">Good morning! Ready to practice?</h2>
+                        <p>Speak better. Write smarter. Improve every day. Your personal IELTS speaking and writing coach with a cute cat companion.</p>
+                        <div class="hero-cta">
+                            <button class="btn-hero btn-hero-primary" onclick="App.switchTab('speaking')">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                Start Speaking
+                            </button>
+                            <button class="btn-hero btn-hero-secondary" onclick="App.switchTab('writing')">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                                Try Writing
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero-cat-wrapper">
+                        <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Cat body -->
+                            <ellipse cx="80" cy="90" rx="38" ry="36" fill="#F5A623"/>
+                            <ellipse cx="80" cy="97" rx="28" ry="26" fill="#FCD9A0"/>
+                            <!-- Ears -->
+                            <polygon points="48,58 35,15 68,48" fill="#F5A623"/>
+                            <polygon points="48,58 40,22 65,48" fill="#FF8CA1"/>
+                            <polygon points="112,58 125,15 92,48" fill="#F5A623"/>
+                            <polygon points="112,58 120,22 95,48" fill="#FF8CA1"/>
+                            <!-- Eyes -->
+                            <circle cx="64" cy="72" r="6" fill="#333"/>
+                            <circle cx="96" cy="72" r="6" fill="#333"/>
+                            <circle cx="66" cy="70" r="2" fill="white"/>
+                            <circle cx="98" cy="70" r="2" fill="white"/>
+                            <!-- Nose -->
+                            <ellipse cx="80" cy="82" rx="4.5" ry="3.2" fill="#FF8CA1"/>
+                            <!-- Mouth -->
+                            <path d="M74 84 Q80 90 86 84" stroke="#333" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                            <!-- Whiskers -->
+                            <line x1="40" y1="76" x2="20" y2="70" stroke="#A8A29E" stroke-width="1.2" stroke-linecap="round"/>
+                            <line x1="40" y1="82" x2="20" y2="82" stroke="#A8A29E" stroke-width="1.2" stroke-linecap="round"/>
+                            <line x1="40" y1="88" x2="20" y2="94" stroke="#A8A29E" stroke-width="1.2" stroke-linecap="round"/>
+                            <line x1="120" y1="76" x2="140" y2="70" stroke="#A8A29E" stroke-width="1.2" stroke-linecap="round"/>
+                            <line x1="120" y1="82" x2="140" y2="82" stroke="#A8A29E" stroke-width="1.2" stroke-linecap="round"/>
+                            <line x1="120" y1="88" x2="140" y2="94" stroke="#A8A29E" stroke-width="1.2" stroke-linecap="round"/>
+                            <!-- Cheeks -->
+                            <ellipse cx="50" cy="84" rx="8" ry="6" fill="#FFD4DD" opacity="0.5"/>
+                            <ellipse cx="110" cy="84" rx="8" ry="6" fill="#FFD4DD" opacity="0.5"/>
+                            <!-- Graduation cap -->
+                            <rect x="66" y="12" width="28" height="18" rx="3" fill="#5B5CEB"/>
+                            <rect x="60" y="9" width="40" height="6" rx="3" fill="#5B5CEB"/>
+                            <line x1="80" y1="9" x2="80" y2="4" stroke="#5B5CEB" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="80" cy="3" r="2" fill="#F5A623"/>
+                            <!-- Book in paw -->
+                            <rect x="100" y="95" width="18" height="14" rx="2" fill="#5B5CEB" opacity="0.8"/>
+                            <rect x="102" y="97" width="14" height="10" rx="1" fill="white" opacity="0.9"/>
+                            <line x1="109" y1="97" x2="109" y2="107" stroke="#5B5CEB" stroke-width="0.8" opacity="0.5"/>
+                            <!-- Stars -->
+                            <circle cx="25" cy="30" r="2" fill="#F5A623" opacity="0.6"/>
+                            <circle cx="140" cy="25" r="1.5" fill="#5B5CEB" opacity="0.5"/>
+                            <circle cx="15" cy="90" r="1.8" fill="#7CE3C3" opacity="0.5"/>
+                            <!-- Paw prints -->
+                            <circle cx="30" cy="130" r="3" fill="#F5A623" opacity="0.2"/>
+                            <circle cx="26" cy="126" r="1.5" fill="#F5A623" opacity="0.2"/>
+                            <circle cx="34" cy="126" r="1.5" fill="#F5A623" opacity="0.2"/>
+                            <circle cx="130" cy="135" r="3" fill="#5B5CEB" opacity="0.15"/>
+                            <circle cx="126" cy="131" r="1.5" fill="#5B5CEB" opacity="0.15"/>
+                            <circle cx="134" cy="131" r="1.5" fill="#5B5CEB" opacity="0.15"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="hero-speech-bubble" id="hero-speech">Let's start with a quick speaking practice today!</div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-overview-card">
+                    <div class="soc-icon soc-icon-streak">
+                        <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    </div>
+                    <div class="soc-info">
+                        <div class="soc-value" id="soc-streak">0</div>
+                        <div class="soc-label">Day Streak</div>
+                    </div>
+                </div>
+                <div class="stat-overview-card">
+                    <div class="soc-icon soc-icon-goal">
+                        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <div class="soc-info">
+                        <div class="soc-value" id="soc-goal">0/3</div>
+                        <div class="soc-label">Daily Goal</div>
+                    </div>
+                </div>
+                <div class="stat-overview-card">
+                    <div class="soc-icon soc-icon-band">
+                        <svg viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                    </div>
+                    <div class="soc-info">
+                        <div class="soc-value" id="soc-band">--</div>
+                        <div class="soc-label">IELTS Estimate</div>
+                    </div>
+                </div>
+                <div class="stat-overview-card">
+                    <div class="soc-icon soc-icon-weekly">
+                        <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    </div>
+                    <div class="soc-info">
+                        <div class="soc-value" id="soc-weekly">--</div>
+                        <div class="soc-label">Weekly Improvement</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today's Plan -->
+            <div class="today-plan">
+                <h3>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Today's Plan
+                </h3>
+                <div class="plan-cards">
+                    <div class="plan-card" onclick="App.switchTab('speaking')">
+                        <div class="plan-icon plan-icon-speaking">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        </div>
+                        <span class="plan-label">Speaking</span>
+                        <span class="plan-desc">15 min practice</span>
+                        <span class="plan-start">Start</span>
+                    </div>
+                    <div class="plan-card" onclick="App.switchTab('writing')">
+                        <div class="plan-icon plan-icon-writing">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </div>
+                        <span class="plan-label">Writing</span>
+                        <span class="plan-desc">1 task today</span>
+                        <span class="plan-start">Start</span>
+                    </div>
+                    <div class="plan-card" onclick="App.switchTab('vocab')">
+                        <div class="plan-icon plan-icon-vocab">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </div>
+                        <span class="plan-label">Vocabulary</span>
+                        <span class="plan-desc" id="plan-vocab-count">Review words</span>
+                        <span class="plan-start">Start</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IELTS Progress -->
+            <div class="ielts-progress">
+                <h3>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                    IELTS Progress
+                </h3>
+                <div class="progress-grid">
+                    <div class="progress-item">
+                        <div class="pi-value" id="prog-speaking">--</div>
+                        <div class="pi-label">Speaking Band</div>
+                        <div class="pi-bar"><div class="pi-bar-fill" id="prog-speaking-bar" style="width: 0%"></div></div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="pi-value" id="prog-writing">--</div>
+                        <div class="pi-label">Writing Band</div>
+                        <div class="pi-bar"><div class="pi-bar-fill" id="prog-writing-bar" style="width: 0%"></div></div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="pi-value" id="prog-overall">--</div>
+                        <div class="pi-label">Overall Band</div>
+                        <div class="pi-bar"><div class="pi-bar-fill" id="prog-overall-bar" style="width: 0%"></div></div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="pi-value" id="prog-sessions">0</div>
+                        <div class="pi-label">Total Sessions</div>
+                        <div class="pi-hint">Keep practicing!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Streak & Daily Goal -->
+            <div class="dashboard-hero">
+                <div class="streak-card" id="streak-card">
+                    <div class="streak-icon">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24" style="color:#F59E0B"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor" stroke="none"/></svg>
+                    </div>
+                    <div class="streak-info">
+                        <span class="streak-number" id="streak-number">0</span>
+                        <span class="streak-label">Day Streak</span>
+                    </div>
+                    <div class="streak-best">
+                        <span class="streak-best-label">Best</span>
+                        <span class="streak-best-value" id="streak-best">0</span>
+                    </div>
+                </div>
+                <div class="goal-card" id="goal-card">
+                    <div class="goal-ring-container">
+                        <svg viewBox="0 0 100 100" class="goal-ring">
+                            <circle class="goal-ring-bg" cx="50" cy="50" r="42"/>
+                            <circle class="goal-ring-progress" cx="50" cy="50" r="42" id="goal-ring-progress"/>
+                        </svg>
+                        <div class="goal-ring-text">
+                            <span class="goal-completed" id="goal-completed">0</span>
+                            <span class="goal-total" id="goal-total">/3</span>
+                        </div>
+                    </div>
+                    <span class="goal-label">Daily Goal</span>
+                </div>
+            </div>
+
+            <!-- Streak Calendar -->
+            <div class="dashboard-section">
+                <h3 class="section-title">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    Recent Activity
+                </h3>
+                <canvas id="streak-calendar" class="streak-calendar"></canvas>
+            </div>
+
+            <!-- Quick Practice -->
+            <div class="quick-practice-section">
+                <h3>
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Quick Practice
+                </h3>
+                <div class="quick-grid">
+                    <div class="quick-item" onclick="App.switchTab('speaking')">
+                        <div class="qi-icon qi-icon-speaking">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        </div>
+                        <span class="qi-label">Speaking</span>
+                        <span class="qi-desc">IELTS Part 1-3</span>
+                    </div>
+                    <div class="quick-item" onclick="App.switchTab('vocab')">
+                        <div class="qi-icon qi-icon-vocab">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </div>
+                        <span class="qi-label">Vocabulary</span>
+                        <span class="qi-desc">Learn & review</span>
+                        <span class="qi-badge" id="qa-vocab-due" style="display:none">0</span>
+                    </div>
+                    <div class="quick-item" onclick="App.switchTab('listening')">
+                        <div class="qi-icon qi-icon-listening">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                        </div>
+                        <span class="qi-label">Listening</span>
+                        <span class="qi-desc">Audio exercises</span>
+                    </div>
+                    <div class="quick-item" onclick="App.switchTab('reading')">
+                        <div class="qi-icon qi-icon-reading">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </div>
+                        <span class="qi-label">Reading</span>
+                        <span class="qi-desc">Passage practice</span>
+                    </div>
+                    <div class="quick-item" onclick="App.switchTab('writing')">
+                        <div class="qi-icon qi-icon-writing">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </div>
+                        <span class="qi-label">Writing</span>
+                        <span class="qi-desc">Task 1 & 2</span>
+                    </div>
+                    <div class="quick-item" onclick="App.switchTab('examiner')">
+                        <div class="qi-icon qi-icon-examiner">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <span class="qi-label">Mock Test</span>
+                        <span class="qi-desc">Full simulation</span>
+                    </div>
+                    <div class="quick-item" onclick="App.switchTab('grammar')">
+                        <div class="qi-icon qi-icon-grammar">
+                            <svg class="icon" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                        </div>
+                        <span class="qi-label">Grammar</span>
+                        <span class="qi-desc">Structure drills</span>
+                    </div>
+                    <div class="quick-item" onclick="App.switchTab('tips')">
+                        <div class="qi-icon qi-icon-tips">
+                            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        </div>
+                        <span class="qi-label">IELTS Tips</span>
+                        <span class="qi-desc">Exam strategies</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Word of the Day -->
+            <div class="word-of-day" id="word-of-day" onclick="App.speakWordOfDay()">
+                <div class="wod-label">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24" style="display:inline;vertical-align:middle;margin-right:4px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    Word of the Day
+                </div>
+                <div class="wod-word" id="wod-word">--</div>
+                <div class="wod-pos" id="wod-pos"></div>
+                <div class="wod-meaning" id="wod-meaning"></div>
+                <div class="wod-example" id="wod-example"></div>
+                <button class="wod-speak-btn" onclick="event.stopPropagation(); App.speakWordOfDay()">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+            </div>
+
+            <!-- Daily Challenges -->
+            <div class="dashboard-section">
+                <h3 class="section-title">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg>
+                    Daily Challenges
+                </h3>
+                <div class="challenges-grid" id="challenges-grid"></div>
+            </div>
+
+            <!-- Skill Radar -->
+            <div class="dashboard-section">
+                <h3 class="section-title">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                    Skill Assessment
+                </h3>
+                <canvas id="skill-radar" class="skill-radar"></canvas>
+                <p class="skill-radar-hint" style="text-align:center;font-size:0.75rem;color:var(--text-tertiary);margin-top:12px;">
+                    Your learning profile will become more accurate after 3 sessions.
+                </p>
+            </div>
+
+            <!-- Achievements -->
+            <div class="dashboard-section">
+                <h3 class="section-title">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg>
+                    Achievements
+                </h3>
+                <div class="achievements-grid" id="achievements-grid"></div>
+            </div>
+
+            <!-- Recent Practice -->
+            <div class="dashboard-section">
+                <h3 class="section-title">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Recent Practice
+                </h3>
+                <div class="recent-practice" id="recent-practice">
+                    <div class="cat-empty-state" id="recent-empty">
+                        <div class="cat-empty-svg">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="60" cy="68" rx="28" ry="26" fill="#F5A623" opacity="0.3"/>
+                                <ellipse cx="60" cy="73" rx="20" ry="19" fill="#FCD9A0" opacity="0.3"/>
+                                <polygon points="38,48 30,18 52,42" fill="#F5A623" opacity="0.3"/>
+                                <polygon points="82,48 90,18 68,42" fill="#F5A623" opacity="0.3"/>
+                                <circle cx="49" cy="58" r="4" fill="#333" opacity="0.3"/>
+                                <circle cx="71" cy="58" r="4" fill="#333" opacity="0.3"/>
+                                <ellipse cx="60" cy="65" rx="3" ry="2.2" fill="#FF8CA1" opacity="0.3"/>
+                                <path d="M56 67 Q60 70 64 67" stroke="#333" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.3"/>
+                                <text x="60" y="100" text-anchor="middle" font-size="10" fill="#94A3B8">No data yet</text>
+                            </svg>
+                        </div>
+                        <h4>No practice yet</h4>
+                        <p>Start your first speaking session to get your first AI feedback.</p>
+                        <button class="btn btn-primary btn-sm" onclick="App.switchTab('speaking')">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                            Start Speaking
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SPEAKING PRACTICE TAB ==================== -->
+        <section class="tab-content" id="tab-speaking">
+            <div class="practice-layout">
+                <div class="panel panel-question">
+                    <div class="panel-header">
+                        <h2>Speaking Practice</h2>
+                        <div class="part-selector">
+                            <button class="part-btn active" data-part="part1">Part 1</button>
+                            <button class="part-btn" data-part="part2">Part 2</button>
+                            <button class="part-btn" data-part="part3">Part 3</button>
+                        </div>
+                    </div>
+                    <div class="panel-body" id="question-area">
+                        <div class="topic-badge" id="topic-badge">Work & Study</div>
+                        <p class="question-text" id="question-text">Do you work or are you a student?</p>
+                        <button class="btn btn-outline btn-sm" id="btn-new-question">New Question</button>
+                    </div>
+                    <div class="recording-area">
+                        <div class="recording-status" id="recording-status">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Ready to record</span>
+                        </div>
+                        <div class="recording-timer" id="recording-timer" style="display:none;">
+                            <span class="timer-pulse"></span>
+                            <span class="timer-text">00:00</span>
+                        </div>
+                        <div class="mic-selector-area" id="mic-selector-area"></div>
+                        <div class="mic-level-area" id="mic-level-area"></div>
+                        <div class="recording-actions">
+                            <button class="btn-record" id="btn-record" title="Start Recording">
+                                <svg class="icon" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                <span>Start Recording</span>
+                            </button>
+                        </div>
+                        <div class="playback-area" id="playback-area" style="display:none;">
+                            <div class="playback-controls">
+                                <button class="btn btn-outline btn-playback" id="btn-playback" title="Play Recording">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <span>Play Recording</span>
+                                </button>
+                                <button class="btn btn-outline btn-sm btn-rerecord" id="btn-rerecord" title="Re-record">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                    <span>Re-record</span>
+                                </button>
+                            </div>
+                            <canvas id="waveform-canvas" class="waveform-canvas"></canvas>
+                            <p class="playback-hint">Listen to your recording. If quality is poor, click "Re-record".</p>
+                        </div>
+                        <p class="recording-hint">Tap to start recording, tap again to stop</p>
+                    </div>
+                    <div class="text-input-area">
+                        <textarea id="response-input" placeholder="Type your answer here, or use voice recording above..." rows="5"></textarea>
+                        <div class="text-input-actions">
+                            <span class="word-count" id="word-count">0 words</span>
+                            <button class="btn btn-primary" id="btn-analyze">Analyze Response</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-results" id="results-panel">
+                    <div class="panel-header"><h2>Analysis Results</h2></div>
+                    <div class="panel-body">
+                        <div class="empty-state" id="empty-results">
+                            <div class="cat-empty-state">
+                                <div class="cat-empty-svg">
+                                    <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <ellipse cx="60" cy="68" rx="28" ry="26" fill="#F5A623" opacity="0.4"/>
+                                        <ellipse cx="60" cy="73" rx="20" ry="19" fill="#FCD9A0" opacity="0.4"/>
+                                        <polygon points="38,48 30,18 52,42" fill="#F5A623" opacity="0.4"/>
+                                        <polygon points="82,48 90,18 68,42" fill="#F5A623" opacity="0.4"/>
+                                        <circle cx="49" cy="58" r="4" fill="#333" opacity="0.4"/>
+                                        <circle cx="71" cy="58" r="4" fill="#333" opacity="0.4"/>
+                                        <ellipse cx="60" cy="65" rx="3" ry="2.2" fill="#FF8CA1" opacity="0.4"/>
+                                        <path d="M56 67 Q60 70 64 67" stroke="#333" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.4"/>
+                                        <!-- Microphone -->
+                                        <rect x="55" y="85" width="10" height="16" rx="5" fill="#5B5CEB" opacity="0.5"/>
+                                        <path d="M50 95 Q50 102 60 102 Q70 102 70 95" stroke="#5B5CEB" stroke-width="2" fill="none" opacity="0.5"/>
+                                        <line x1="60" y1="102" x2="60" y2="106" stroke="#5B5CEB" stroke-width="2" opacity="0.5"/>
+                                    </svg>
+                                </div>
+                                <h4>Your IELTS band analysis will appear here</h4>
+                                <p>Record or type your answer, then tap "Analyze Response" to get detailed feedback.</p>
+                            </div>
+                        </div>
+                        <div class="results-content" id="results-content" style="display:none;">
+                            <div class="overall-score" id="overall-score-area">
+                                <div class="score-ring">
+                                    <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-progress" cx="60" cy="60" r="52" id="score-ring"/></svg>
+                                    <div class="score-value">
+                                        <span class="score-number" id="overall-band-display">0.0</span>
+                                        <span class="score-label">Overall</span>
+                                    </div>
+                                </div>
+                                <div class="score-details" id="score-details"></div>
+                            </div>
+                            <div class="result-section" id="grammar-section" style="display:none;"><h3>Grammar Corrections</h3><div id="grammar-errors-list"></div></div>
+                            <div class="result-section" id="pronunciation-panel" style="display:none;"><h3>Pronunciation Analysis</h3><div id="pronunciation-content"></div></div>
+                            <div class="result-section" id="feedback-section" style="display:none;"><h3>Improvement Suggestions</h3><div id="feedback-list"></div></div>
+                            <div class="result-section" id="tips-section" style="display:none;"><h3>Personalized Tips</h3><div id="tips-list"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VOCABULARY TAB ==================== -->
+        <section class="tab-content" id="tab-vocab">
+            <div class="vocab-container" id="vocab-container">
+                <div class="vocab-home" id="vocab-home">
+                    <div class="vocab-stats-row">
+                        <div class="vocab-stat-card"><span class="vs-number" id="vs-total">0</span><span class="vs-label">Total Words</span></div>
+                        <div class="vocab-stat-card highlight"><span class="vs-number" id="vs-due">0</span><span class="vs-label">Due Today</span></div>
+                        <div class="vocab-stat-card"><span class="vs-number" id="vs-mastered">0</span><span class="vs-label">Mastered</span></div>
+                    </div>
+                    <div class="vocab-actions">
+                        <button class="btn btn-primary btn-large" id="btn-vocab-review">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                            Review Due Words
+                        </button>
+                        <button class="btn btn-outline btn-large" id="btn-vocab-study">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Study New Words
+                        </button>
+                    </div>
+                </div>
+                <div class="vocab-session" id="vocab-session" style="display:none;">
+                    <div class="vocab-progress-bar"><div class="vocab-progress-fill" id="vocab-progress-fill"></div></div>
+                    <div class="vocab-card" id="vocab-card"></div>
+                    <div class="vocab-controls" id="vocab-controls"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== LISTENING TAB ==================== -->
+        <section class="tab-content" id="tab-listening">
+            <div class="listening-container" id="listening-container">
+                <div class="exercise-list" id="listening-exercise-list"></div>
+                <div class="exercise-player" id="listening-player" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- ==================== READING TAB ==================== -->
+        <section class="tab-content" id="tab-reading">
+            <div class="reading-container" id="reading-container">
+                <div class="exercise-list" id="reading-exercise-list"></div>
+                <div class="exercise-player" id="reading-player" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- ==================== WRITING TAB ==================== -->
+        <section class="tab-content" id="tab-writing">
+            <div class="writing-container" id="writing-container">
+                <div class="exercise-list" id="writing-task-list"></div>
+                <div class="writing-workspace" id="writing-workspace" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- ==================== GRAMMAR TAB ==================== -->
+        <section class="tab-content" id="tab-grammar">
+            <div class="grammar-container" id="grammar-container">
+                <div class="exercise-list" id="grammar-exercise-list"></div>
+                <div class="grammar-player" id="grammar-player" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PRONUNCIATION TAB ==================== -->
+        <section class="tab-content" id="tab-pronunciation">
+            <div class="pronunciation-container" id="pronunciation-container">
+                <div class="pron-mode-selector" id="pron-mode-selector">
+                    <button class="pron-mode-btn active" data-mode="phoneme">Phonemes</button>
+                    <button class="pron-mode-btn" data-mode="word">Word Practice</button>
+                    <button class="pron-mode-btn" data-mode="shadow">Shadow Reading</button>
+                </div>
+                <div class="pron-phoneme-view" id="pron-phoneme-view">
+                    <div class="phoneme-card" id="phoneme-card">
+                        <div class="phoneme-symbol" id="phoneme-symbol"></div>
+                        <div class="phoneme-example" id="phoneme-example"></div>
+                        <div class="phoneme-tip" id="phoneme-tip"></div>
+                        <div class="phoneme-category" id="phoneme-category"></div>
+                        <div class="phoneme-difficulty" id="phoneme-difficulty"></div>
+                        <div class="phoneme-words-list" id="phoneme-words-list"></div>
+                    </div>
+                    <div class="phoneme-controls">
+                        <button class="btn btn-outline btn-large" id="btn-play-phoneme">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                            Play Sound
+                        </button>
+                        <button class="btn btn-primary btn-large" id="btn-record-phoneme">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                            Record
+                        </button>
+                        <button class="btn btn-outline" id="btn-next-phoneme">Next</button>
+                    </div>
+                    <div class="phoneme-result" id="phoneme-result" style="display:none;"></div>
+                </div>
+                <div class="pron-word-view" id="pron-word-view" style="display:none;">
+                    <div class="word-practice-card" id="word-practice-card">
+                        <div class="wp-word" id="wp-word"></div>
+                        <div class="wp-phonetic" id="wp-phonetic"></div>
+                        <div class="wp-meaning" id="wp-meaning"></div>
+                        <div class="wp-sentence" id="wp-sentence"></div>
+                    </div>
+                    <div class="wp-controls">
+                        <button class="btn btn-outline" id="btn-play-word">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>
+                            Play
+                        </button>
+                        <button class="btn btn-primary btn-large" id="btn-record-word">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/></svg>
+                            Record & Compare
+                        </button>
+                        <button class="btn btn-outline" id="btn-next-word">Next</button>
+                    </div>
+                    <div class="wp-result" id="wp-result" style="display:none;"></div>
+                </div>
+                <div class="pron-shadow-view" id="pron-shadow-view" style="display:none;">
+                    <div class="shadow-text-selector" id="shadow-selector"></div>
+                    <div class="shadow-display" id="shadow-display">
+                        <div class="shadow-title" id="shadow-title"></div>
+                        <div class="shadow-level" id="shadow-level"></div>
+                        <div class="shadow-text" id="shadow-text-body"></div>
+                        <div class="shadow-focus" id="shadow-focus"></div>
+                    </div>
+                    <div class="shadow-controls">
+                        <button class="btn btn-outline btn-large" id="btn-shadow-play">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            Listen First
+                        </button>
+                        <button class="btn btn-primary btn-large" id="btn-shadow-record">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/></svg>
+                            Shadow Read
+                        </button>
+                        <button class="btn btn-outline" id="btn-shadow-compare">Compare</button>
+                    </div>
+                    <div class="shadow-result" id="shadow-result" style="display:none;"></div>
+                </div>
+                <div class="pron-session-summary" id="pron-session-summary" style="display:none;">
+                    <h3>Session Summary</h3>
+                    <div class="summary-stats" id="summary-stats"></div>
+                    <button class="btn btn-primary" id="btn-new-session">New Session</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== AI EXAMINER TAB ==================== -->
+        <section class="tab-content" id="tab-examiner">
+            <div class="examiner-container" id="examiner-container">
+                <div class="examiner-start" id="examiner-start">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.5" style="margin-bottom:16px"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <h2>AI IELTS Examiner</h2>
+                    <p>Take a full simulated IELTS Speaking test (Part 1 - Part 2 - Part 3) with AI-generated questions, voice narration, and instant scoring.</p>
+                    <div class="examiner-features">
+                        <div class="ef-item"><svg class="icon icon-sm" viewBox="0 0 24 24" style="color:#10B981"><polyline points="20 6 9 17 4 12"/></svg> Full Part 1-3 interview</div>
+                        <div class="ef-item"><svg class="icon icon-sm" viewBox="0 0 24 24" style="color:#10B981"><polyline points="20 6 9 17 4 12"/></svg> British accent examiner voice</div>
+                        <div class="ef-item"><svg class="icon icon-sm" viewBox="0 0 24 24" style="color:#10B981"><polyline points="20 6 9 17 4 12"/></svg> Instant band score per response</div>
+                        <div class="ef-item"><svg class="icon icon-sm" viewBox="0 0 24 24" style="color:#10B981"><polyline points="20 6 9 17 4 12"/></svg> Final comprehensive report</div>
+                    </div>
+                    <button class="btn btn-primary btn-large" id="btn-start-examiner">Start Mock Interview</button>
+                </div>
+                <div class="examiner-interview" id="examiner-interview" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- ==================== HISTORY TAB ==================== -->
+        <section class="tab-content" id="tab-history">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Practice History</h2>
+                    <div class="stats-bar" id="stats-bar">
+                        <div class="stat-item"><span class="stat-value" id="stat-total">0</span><span class="stat-label">Sessions</span></div>
+                        <div class="stat-item"><span class="stat-value" id="stat-avg">0.0</span><span class="stat-label">Avg Band</span></div>
+                        <div class="stat-item"><span class="stat-value" id="stat-best">0.0</span><span class="stat-label">Best Band</span></div>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="history-chart-container"><canvas id="history-chart" width="680" height="280"></canvas></div>
+                    <div class="history-list" id="history-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TIPS TAB ==================== -->
+        <section class="tab-content" id="tab-tips">
+            <div id="tips-module-container"></div>
+        </section>
+
+        <!-- ==================== SETTINGS TAB ==================== -->
+        <section class="tab-content" id="tab-settings">
+            <div class="panel">
+                <div class="panel-header"><h2>Settings</h2></div>
+                <div class="panel-body">
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>Profile</h3>
+                            <div class="form-group"><label>Name</label><input type="text" id="profile-name" placeholder="Your name"></div>
+                            <div class="form-group">
+                                <label>Target Band Score</label>
+                                <select id="profile-target">
+                                    <option value="5.0">Band 5.0</option><option value="5.5">Band 5.5</option><option value="6.0">Band 6.0</option><option value="6.5">Band 6.5</option><option value="7.0" selected>Band 7.0</option><option value="7.5">Band 7.5</option><option value="8.0">Band 8.0</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Daily Goal (activities per day)</label>
+                                <select id="daily-goal-select"><option value="1">1 per day</option><option value="3" selected>3 per day</option><option value="5">5 per day</option><option value="10">10 per day</option></select>
+                            </div>
+                            <button class="btn btn-primary" id="btn-save-profile">Save Settings</button>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Learning Insights</h3>
+                            <div id="focus-areas">
+                                <div class="focus-item"><h4>Weak Areas</h4><ul id="weak-areas-list"><li>No data yet</li></ul></div>
+                                <div class="focus-item"><h4>Strong Areas</h4><ul id="strong-areas-list"><li>No data yet</li></ul></div>
+                            </div>
+                            <h4>Common Mistakes</h4>
+                            <div id="common-mistakes-list"><p class="muted">No common mistakes recorded yet</p></div>
+                            <h4>Smart Suggestions</h4>
+                            <div id="smart-suggestions"><p class="muted">Complete practice sessions for personalized suggestions</p></div>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Data Management</h3>
+                            <button class="btn btn-outline" id="btn-export-data">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Export All Data
+                            </button>
+                            <button class="btn btn-outline" id="btn-import-data">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                Import Data
+                            </button>
+                            <input type="file" id="import-file-input" accept=".json" style="display:none;">
+                            <button class="btn btn-outline btn-danger" id="btn-clear-data">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                Clear All Data
+                            </button>
+                        </div>
+                        <div class="settings-card">
+                            <h3>About</h3>
+                            <p class="muted">Smart English AI v6.0</p>
+                            <p class="muted">All data is stored locally in your browser. No server, no tracking.</p>
+                            <p class="muted">Works offline. Install to your home screen for the best experience.</p>
+                            <button class="btn btn-outline btn-danger" onclick="logout()" style="margin-top:12px;">🚪 Logout</button>
+                        </div>
+                        <div class="settings-card">
+                            <h3>🤖 AI Enhancement (Optional)</h3>
+                            <p class="muted" style="margin-bottom:12px;">Connect an AI API for more accurate IELTS scoring. Without API, the app uses local rule-based scoring.</p>
+                            <div class="form-group">
+                                <label>AI Provider</label>
+                                <select id="api-provider">
+                                    <option value="openai">OpenAI (ChatGPT)</option>
+                                    <option value="anthropic">Anthropic (Claude)</option>
+                                    <option value="deepseek">DeepSeek</option>
+                                    <option value="custom">Custom Endpoint</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>API Key</label>
+                                <input type="password" id="api-key" placeholder="sk-... or your API key">
+                            </div>
+                            <div class="form-group">
+                                <label>Model (optional)</label>
+                                <input type="text" id="api-model" placeholder="e.g. gpt-4o-mini, deepseek-chat">
+                            </div>
+                            <div class="form-group" id="custom-endpoint-group" style="display:none;">
+                                <label>Custom Endpoint URL</label>
+                                <input type="url" id="api-endpoint" placeholder="https://your-api.com/v1/chat/completions">
+                            </div>
+                            <div style="display:flex;gap:8px;">
+                                <button class="btn btn-primary" id="btn-save-api">Save API Settings</button>
+                                <button class="btn btn-outline" id="btn-test-api">Test Connection</button>
+                            </div>
+                            <p class="muted" style="margin-top:8px;font-size:0.75rem;">💡 Your API key is stored locally in your browser and never sent to any server except the AI provider you choose.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== BOTTOM NAVIGATION ===== -->
+    <nav class="bottom-nav" id="bottom-nav">
+        <button class="bn-item active" data-tab="dashboard">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span class="bn-label">Home</span>
+        </button>
+        <button class="bn-item" data-tab="speaking">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            <span class="bn-label">Speak</span>
+        </button>
+        <button class="bn-item" data-tab="vocab">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span class="bn-label">Words</span>
+        </button>
+        <button class="bn-item" data-tab="listening">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            <span class="bn-label">Listen</span>
+        </button>
+        <button class="bn-item" data-tab="more">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            <span class="bn-label">More</span>
+        </button>
+    </nav>
+
+    <!-- ===== MORE MENU OVERLAY ===== -->
+    <div class="more-overlay" id="more-overlay" style="display:none;" onclick="document.getElementById('more-menu').style.display='none'; this.style.display='none';"></div>
+
+    <!-- ===== MORE MENU ===== -->
+    <div class="more-menu" id="more-menu" style="display:none;">
+        <div class="more-menu-header">
+            <h3>More</h3>
+            <button class="more-menu-close" id="more-menu-close" onclick="document.getElementById('more-menu').style.display='none'; document.getElementById('more-overlay').style.display='none';">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="more-menu-items">
+            <button class="more-item" data-tab="reading">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span class="mi-label">Reading</span>
+            </button>
+            <button class="more-item" data-tab="grammar">
+                <svg class="icon" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                <span class="mi-label">Grammar</span>
+            </button>
+            <button class="more-item" data-tab="pronunciation">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                <span class="mi-label">Pronunciation</span>
+            </button>
+            <button class="more-item" data-tab="writing">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <span class="mi-label">Writing</span>
+            </button>
+            <button class="more-item" data-tab="examiner">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                <span class="mi-label">Mock Test</span>
+            </button>
+            <button class="more-item" data-tab="history">
+                <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <span class="mi-label">History</span>
+            </button>
+            <button class="more-item" data-tab="tips">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span class="mi-label">IELTS Tips</span>
+            </button>
+            <button class="more-item" data-tab="settings">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span class="mi-label">Settings</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== LOADING OVERLAY ===== -->
+    <div class="overlay" id="loading-overlay" style="display:none;">
+        <svg width="80" height="80" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="animation: catBounce 1.2s ease-in-out infinite;">
+            <ellipse cx="60" cy="68" rx="28" ry="26" fill="#F5A623"/>
+            <ellipse cx="60" cy="73" rx="20" ry="19" fill="#FCD9A0"/>
+            <polygon points="38,48 30,18 52,42" fill="#F5A623"/><polygon points="38,48 32,22 50,42" fill="#FF8CA1"/>
+            <polygon points="82,48 90,18 68,42" fill="#F5A623"/><polygon points="82,48 88,22 70,42" fill="#FF8CA1"/>
+            <circle cx="49" cy="58" r="4" fill="#333"/><circle cx="71" cy="58" r="4" fill="#333"/>
+            <circle cx="50.5" cy="56.5" r="1.2" fill="white"/><circle cx="72.5" cy="56.5" r="1.2" fill="white"/>
+            <ellipse cx="60" cy="65" rx="3" ry="2.2" fill="#FF8CA1"/>
+            <path d="M56 67 Q60 70 64 67" stroke="#333" stroke-width="1" fill="none" stroke-linecap="round"/>
+            <ellipse cx="40" cy="65" rx="5" ry="4" fill="#FFD4DD" opacity="0.5"/>
+            <ellipse cx="80" cy="65" rx="5" ry="4" fill="#FFD4DD" opacity="0.5"/>
+            <rect x="52" y="16" width="16" height="10" rx="2" fill="#4F46E5"/>
+            <rect x="48" y="14" width="24" height="4" rx="2" fill="#4F46E5"/>
+        </svg>
+        <p id="loading-text" style="color: white; font-weight: 600; margin-top: 16px;">Analyzing...</p>
+        <style>@keyframes catBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-15px) scale(1.05); } }</style>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast-container" id="toast-container"></div>
+    </div><!-- end main-app -->
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="scoring-engine.js"></script>
+    <script src="recorder.js"></script>
+    <script src="vocab-data.js"></script>
+    <script src="learning-modules.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="ai-examiner.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => {
+                    console.warn('SW registration failed:', err);
+                });
+            });
+        }
+        if ('speechSynthesis' in window) {
+            speechSynthesis.onvoiceschanged = () => {};
+        }
+
+        // === Time-based Greeting ===
+        (function() {
+            const hour = new Date().getHours();
+            const el = document.getElementById('hero-greeting');
+            if (el) {
+                if (hour < 6) el.textContent = 'Burning the midnight oil? Let\'s practice!';
+                else if (hour < 12) el.textContent = 'Good morning! Ready to practice?';
+                else if (hour < 18) el.textContent = 'Good afternoon! Keep improving!';
+                else el.textContent = 'Good evening! Let\'s keep learning.';
+            }
+        })();
+
+        // === Rotating Tips ===
+        (function() {
+            const tips = [
+                'Let\'s start with a quick speaking practice today!',
+                'Record yourself and listen back to find pronunciation gaps.',
+                'Learn 5 new words every day — consistency is key.',
+                'Shadow native speakers to improve your accent.',
+                'Write a short paragraph daily to boost your writing score.',
+                'Try a mock test weekly to track your progress.',
+                'Focus on collocations, not just individual words.',
+                'You\'re doing great! Keep up the consistent practice.'
+            ];
+            let i = 0;
+            const el = document.getElementById('hero-speech');
+            if (el) {
+                setInterval(() => {
+                    i = (i + 1) % tips.length;
+                    el.style.opacity = '0';
+                    el.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        el.textContent = tips[i];
+                        el.style.opacity = '1';
+                        el.style.transform = 'scale(1)';
+                    }, 300);
+                }, 8000);
+            }
+        })();
+
+        // === Header Nav Active State ===
+        (function() {
+            const origSwitch = App.switchTab;
+            App.switchTab = function(tab) {
+                origSwitch.call(App, tab);
+                // Update header nav
+                document.querySelectorAll('.header-nav-item').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.tab === tab);
+                });
+            };
+        })();
+
+        // === API Settings UI Logic ===
+        (function() {
+            const providerSelect = document.getElementById('api-provider');
+            const customGroup = document.getElementById('custom-endpoint-group');
+            if (providerSelect) {
+                providerSelect.addEventListener('change', () => {
+                    if (customGroup) customGroup.style.display = providerSelect.value === 'custom' ? 'block' : 'none';
+                });
+                // Load saved settings
+                providerSelect.value = localStorage.getItem('ai_provider') || 'openai';
+                if (providerSelect.value === 'custom' && customGroup) customGroup.style.display = 'block';
+            }
+            const apiKeyInput = document.getElementById('api-key');
+            if (apiKeyInput) apiKeyInput.value = localStorage.getItem('ai_api_key') || '';
+            const modelInput = document.getElementById('api-model');
+            if (modelInput) modelInput.value = localStorage.getItem('ai_model') || '';
+            const endpointInput = document.getElementById('api-endpoint');
+            if (endpointInput) endpointInput.value = localStorage.getItem('ai_endpoint') || '';
+        })();
+
+        // === Update Dashboard Data from history ===
+        (function() {
+            function updateDashboardData() {
+                if (typeof UserMemory === 'undefined') return;
+                const stats = UserMemory.getStats();
+                const history = UserMemory.getHistory(50);
+
+                // Stats overview cards
+                const streakEl = document.getElementById('soc-streak');
+                const goalEl = document.getElementById('soc-goal');
+                const bandEl = document.getElementById('soc-band');
+                const weeklyEl = document.getElementById('soc-weekly');
+
+                if (stats) {
+                    if (streakEl) streakEl.textContent = stats.streak || 0;
+                    if (goalEl) goalEl.textContent = (stats.daily_completed || 0) + '/' + (stats.daily_goal || 3);
+                    if (bandEl && stats.average_band > 0) bandEl.textContent = stats.average_band.toFixed(1);
+                }
+
+                // Calculate weekly improvement
+                if (history && history.length >= 2) {
+                    const oneWeekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+                    const recentWeek = history.filter(h => h.timestamp > oneWeekAgo);
+                    const prevWeek = history.filter(h => h.timestamp <= oneWeekAgo && h.timestamp > oneWeekAgo - 7 * 24 * 60 * 60 * 1000);
+                    if (recentWeek.length > 0 && prevWeek.length > 0 && weeklyEl) {
+                        const recentAvg = recentWeek.reduce((s, h) => s + (h.overall_band || 0), 0) / recentWeek.length;
+                        const prevAvg = prevWeek.reduce((s, h) => s + (h.overall_band || 0), 0) / prevWeek.length;
+                        const diff = recentAvg - prevAvg;
+                        weeklyEl.textContent = (diff >= 0 ? '+' : '') + diff.toFixed(1);
+                        weeklyEl.className = 'soc-value ' + (diff >= 0 ? 'soc-change-up' : 'soc-change-down');
+                    }
+                }
+
+                // IELTS Progress section
+                const speakingEl = document.getElementById('prog-speaking');
+                const writingEl = document.getElementById('prog-writing');
+                const overallEl = document.getElementById('prog-overall');
+                const sessionsEl = document.getElementById('prog-sessions');
+                const speakingBar = document.getElementById('prog-speaking-bar');
+                const writingBar = document.getElementById('prog-writing-bar');
+                const overallBar = document.getElementById('prog-overall-bar');
+                if (stats && stats.total_sessions > 0) {
+                    if (overallEl) overallEl.textContent = stats.average_band.toFixed(1);
+                    if (sessionsEl) sessionsEl.textContent = stats.total_sessions;
+                    // Update overall progress bar (9.0 is max IELTS band)
+                    if (overallBar) overallBar.style.width = Math.min(100, (stats.average_band / 9) * 100) + '%';
+                    const speakingSessions = history.filter(h => h.type === 'speaking' || h.part);
+                    const writingSessions = history.filter(h => h.type === 'writing');
+                    if (speakingSessions.length > 0 && speakingEl) {
+                        const avg = speakingSessions.reduce((s, h) => s + (h.overall_band || 0), 0) / speakingSessions.length;
+                        speakingEl.textContent = avg.toFixed(1);
+                        if (speakingBar) speakingBar.style.width = Math.min(100, (avg / 9) * 100) + '%';
+                    }
+                    if (writingSessions.length > 0 && writingEl) {
+                        const avg = writingSessions.reduce((s, h) => s + (h.overall_band || 0), 0) / writingSessions.length;
+                        writingEl.textContent = avg.toFixed(1);
+                        if (writingBar) writingBar.style.width = Math.min(100, (avg / 9) * 100) + '%';
+                    }
+                    // Hide empty state if we have data
+                    const recentEmpty = document.getElementById('recent-empty');
+                    if (recentEmpty && stats.total_sessions > 0) {
+                        recentEmpty.style.display = 'none';
+                    }
+                }
+
+                // Update vocab count in plan
+                const planVocab = document.getElementById('plan-vocab-count');
+                if (planVocab && typeof VocabProgress !== 'undefined') {
+                    const vs = VocabProgress.getStats();
+                    if (vs && vs.due > 0) planVocab.textContent = vs.due + ' words due';
+                }
+            }
+            setTimeout(updateDashboardData, 500);
+            // Re-run on dashboard tab switch
+            const origSwitchTab = App.switchTab;
+            App.switchTab = function(tab) {
+                origSwitchTab.call(App, tab);
+                if (tab === 'dashboard') setTimeout(updateDashboardData, 100);
+            };
+        })();
+
+        // === Auth System ===
+        (function() {
+            const USERS_KEY = 'smart_english_users';
+            const SESSION_KEY = 'smart_english_session';
+
+            function getUsers() {
+                try { return JSON.parse(localStorage.getItem(USERS_KEY)) || {}; } catch(e) { return {}; }
+            }
+
+            function saveUsers(users) {
+                localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            }
+
+            function simpleHash(str) {
+                let hash = 0;
+                for (let i = 0; i < str.length; i++) {
+                    const char = str.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash = hash & hash;
+                }
+                return 'h_' + Math.abs(hash).toString(36);
+            }
+
+            function showApp() {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                App.init();
+            }
+
+            function showLogin() {
+                document.getElementById('login-screen').style.display = 'flex';
+                document.getElementById('main-app').style.display = 'none';
+            }
+
+            // Check session
+            const session = sessionStorage.getItem(SESSION_KEY);
+            if (session) {
+                showApp();
+            } else {
+                showLogin();
+            }
+
+            // Login
+            document.getElementById('btn-login')?.addEventListener('click', () => {
+                const username = document.getElementById('login-username').value.trim();
+                const password = document.getElementById('login-password').value;
+                const errorEl = document.getElementById('login-error');
+
+                if (!username || !password) {
+                    errorEl.textContent = 'Please enter username and password.';
+                    return;
+                }
+
+                const users = getUsers();
+                const user = users[username];
+                if (!user || user.password !== simpleHash(password)) {
+                    errorEl.textContent = 'Invalid username or password.';
+                    return;
+                }
+
+                sessionStorage.setItem(SESSION_KEY, username);
+                showApp();
+            });
+
+            // Register
+            document.getElementById('btn-register')?.addEventListener('click', () => {
+                const username = document.getElementById('reg-username').value.trim();
+                const password = document.getElementById('reg-password').value;
+                const password2 = document.getElementById('reg-password2').value;
+                const errorEl = document.getElementById('register-error');
+
+                if (!username || !password) {
+                    errorEl.textContent = 'Please fill in all fields.';
+                    return;
+                }
+                if (username.length < 3) {
+                    errorEl.textContent = 'Username must be at least 3 characters.';
+                    return;
+                }
+                if (password.length < 4) {
+                    errorEl.textContent = 'Password must be at least 4 characters.';
+                    return;
+                }
+                if (password !== password2) {
+                    errorEl.textContent = 'Passwords do not match.';
+                    return;
+                }
+
+                const users = getUsers();
+                if (users[username]) {
+                    errorEl.textContent = 'Username already exists.';
+                    return;
+                }
+
+                users[username] = { password: simpleHash(password), created: Date.now() };
+                saveUsers(users);
+                sessionStorage.setItem(SESSION_KEY, username);
+                showApp();
+            });
+
+            // Toggle forms
+            document.getElementById('show-register')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('login-form').style.display = 'none';
+                document.getElementById('register-form').style.display = 'block';
+                document.getElementById('register-error').textContent = '';
+            });
+
+            document.getElementById('show-login')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('register-form').style.display = 'none';
+                document.getElementById('login-form').style.display = 'block';
+                document.getElementById('login-error').textContent = '';
+            });
+
+            // Enter key support
+            document.getElementById('login-password')?.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') document.getElementById('btn-login').click();
+            });
+            document.getElementById('reg-password2')?.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') document.getElementById('btn-register').click();
+            });
+
+            // Logout function (exposed globally)
+            window.logout = function() {
+                sessionStorage.removeItem(SESSION_KEY);
+                location.reload();
+            };
+        })();
+    </script>
+</body>
+</html>
